@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ciclo Officina — Progetto Scolastico</title>
+  <meta name="description" content="Ciclo Officina - riparazioni, restauro e laboratori. Progetto di comunicazione multimediale.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f6f7f9; --card:#ffffff; --accent:#2b8a3e; --accent-2:#f6a623; --muted:#6b7280; --dark:#222;
+      --radius:14px; --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased}
+
+    /* Container */
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:24px}
+
+    /* Header / Nav */
+    header{background:transparent;padding:16px 0;position:sticky;top:0;z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand h1{font-family:Poppins, sans-serif;margin:0;font-size:20px;color:var(--accent)}
+    nav ul{list-style:none;padding:0;margin:0;display:flex;gap:18px}
+    nav a{color:var(--dark);text-decoration:none;font-weight:500}
+
+    /* Mobile menu */
+    .menu-btn{display:none;border:0;background:none;font-size:22px}
+    @media (max-width:800px){nav ul{display:none}.menu-btn{display:block}}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;align-items:center;gap:20px;background-image:linear-gradient(120deg, rgba(43,138,62,0.9), rgba(246,166,35,0.85)), url('https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1500&q=60');background-size:cover;background-position:center;color:#fff;padding:64px 20px;border-radius:16px}
+    .hero h2{font-family:Poppins;font-size:32px;margin:0}
+    .hero p{margin:8px 0 16px;color:rgba(255,255,255,0.95)}
+    .cta{display:inline-block;background:#fff;color:var(--accent);padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none}
+
+    /* Sections */
+    section{margin:28px 0;padding:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(18,18,18,0.06)}
+
+    /* Grid for services */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service{padding:14px;border-radius:12px}
+    .service h3{margin:8px 0}
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr}}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px;cursor:pointer}
+    @media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.gallery{grid-template-columns:1fr}}
+
+    /* Contact */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid #e6e6e9}
+    textarea{grid-column:1/-1;min-height:110px}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:0;cursor:pointer}
+
+    footer{color:var(--muted);font-size:14px;padding:18px 0;text-align:center}
+
+    /* Modal lightbox */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .18s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal img{max-width:90%;max-height:80%;border-radius:10px}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:12px;align-items:center}
+
+  </style>
+</head>
+<body>
+
+  <header class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <!-- Simple SVG logo -->
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <circle cx="12" cy="12" r="10" fill="white" />
+          <path d="M6 12h8" stroke="#2b8a3e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 6v12" stroke="#f6a623" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h1>Ciclo Officina</h1>
+      </div>
+
+      <nav>
+        <button class="menu-btn" id="menuBtn" aria-label="Apri menu">☰</button>
+        <ul id="navList">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">Chi Siamo</a></li>
+          <li><a href="#services">Servizi</a></li>
+          <li><a href="#gallery">Galleria</a></li>
+          <li><a href="#contact">Contatti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="home" class="hero">
+      <div>
+        <h2>Ciclo Officina — Ripariamo, Ricicliamo, Ridiamo Strada alle Bici</h2>
+        <p>Progetto scolastico di comunicazione multimediale: documentiamo l’officina, promuoviamo la mobilità sostenibile e insegniamo l'autonomia nella manutenzione.</p>
+        <a class="cta" href="#services">Scopri i servizi</a>
+      </div>
+    </section>
+
+    <section id="about" class="card">
+      <h2>Chi Siamo</h2>
+      <p class="muted">Siamo un gruppo di studenti che ha creato una ciclo officina per imparare tecniche di riparazione, ridurre gli sprechi e comunicare buone pratiche per la mobilità urbana.</p>
+      <div style="display:flex;gap:18px;margin-top:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <h3>Nostri valori</h3>
+          <ul>
+            <li>Sostenibilità</li>
+            <li>Autonomia</li>
+            <li>Riciclo creativo</li>
+            <li>Condivisione</li>
+          </ul>
+        </div>
+        <div style="flex:1;min-width:220px">
+          <h3>Obiettivi del progetto</h3>
+          <ol>
+            <li>Documentare le riparazioni con foto/video</li>
+            <li>Creare materiali didattici</li>
+            <li>Proporre eventi/laboratori</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="card">
+        <h2>Servizi</h2>
+        <div class="grid" style="margin-top:12px">
+          <div class="service">
+            <h3>Riparazioni base</h3>
+            <p class="muted">Controllo freni, cambio ruote, gonfiaggio e regolazioni di base.</p>
+          </div>
+          <div class="service">
+            <h3>Restauro bici</h3>
+            <p class="muted">Recupero e restauro di biciclette usate con sostituzione parti usurate.</p>
+          </div>
+          <div class="service">
+            <h3>Laboratori</h3>
+            <p class="muted">Mini-corsi per imparare a mantenere la propria bici in sicurezza.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="card">
+      <h2>Galleria</h2>
+      <p class="muted">Foto di lavori, strumenti e momenti in officina. Clicca per ingrandire.</p>
+      <div class="gallery" style="margin-top:12px">
+        <img src="https://images.unsplash.com/photo-1520975698516-3b1f6752b8a1?auto=format&fit=crop&w=800&q=60" alt="officina" loading="lazy" data-large="https://images.unsplash.com/photo-1520975698516-3b1f6752b8a1?auto=format&fit=crop&w=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=800&q=60" alt="attrezzi" loading="lazy" data-large="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1514474959185-74a0a6a7a0c1?auto=format&fit=crop&w=800&q=60" alt="ruota" loading="lazy" data-large="https://images.unsplash.com/photo-1514474959185-74a0a6a7a0c1?auto=format&fit=crop&w=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=800&q=60" alt="lavoro squadra" loading="lazy" data-large="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1524820354549-1e4a1b46a9a7?auto=format&fit=crop&w=800&q=60" alt="catena" loading="lazy" data-large="https://images.unsplash.com/photo-1524820354549-1e4a1b46a9a7?auto=format&fit=crop&w=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=800&q=60" alt="restauro" loading="lazy" data-large="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1600&q=80">
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Contatti / Dove siamo</h2>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:18px">
+        <div>
+          <p class="muted">Sezione contatti per informazioni sul progetto e prenotazioni dei laboratori (form fittizio per progetto scolastico).</p>
+
+          <form onsubmit="event.preventDefault();alert('Grazie! (form fittizio per progetto scolastico)')">
+            <input type="text" placeholder="Nome" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Messaggio"></textarea>
+            <button class="btn">Invia</button>
+          </form>
+        </div>
+        <div>
+          <div style="background:#e9eef0;padding:12px;border-radius:10px">
+            <strong>Indirizzo (fittizio)</strong>
+            <p class="muted">Via Esempio 12, Città — Orari: Lun-Ven 15:00–18:00</p>
+            <!-- Map placeholder: replace src con la mappa reale se volete -->
+            <div style="margin-top:8px;border-radius:8px;overflow:hidden">
+              <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=9.19%2C45.46%2C9.21%2C45.47&amp;layer=mapnik" style="width:100%;height:160px;border:0" loading="lazy" aria-hidden></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>Ciclo Officina</strong>
+        <div class="muted">Progetto scolastico — comunicazione multimediale</div>
+      </div>
+      <div class="muted">© Tutti i diritti (progetto) — Sostieni la mobilità sostenibile</div>
+    </div>
+  </footer>
+
+  <!-- Modal per la galleria -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <img id="modalImg" src="" alt="">
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navList = document.getElementById('navList');
+    menuBtn && menuBtn.addEventListener('click', ()=>{
+      if(navList.style.display==='flex'){navList.style.display='none'}else{navList.style.display='flex';navList.style.flexDirection='column';navList.style.gap='12px'}
+    });
+
+    // Gallery lightbox
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    document.querySelectorAll('.gallery img').forEach(img=>{
+      img.addEventListener('click', ()=>{
+        const large = img.dataset.large || img.src;
+        modalImg.src = large;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      });
+    });
+    modal.addEventListener('click', ()=>{ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); modalImg.src=''});
+
+    // Accessibility: close with Esc
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') modal.classList.remove('open'); });
+  </script>
+
+</body>
+</html>
